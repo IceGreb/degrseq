@@ -7,8 +7,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
+First release. Six subcommands, each implementing an approved spec in `specs/`: `end-counts`,
+`scale-factor`, `kde-peaks`, `cap-class`, `srna-shuffle`, `cleavage-stats`. Not included: the
+low-complexity read filter and sequence-bias correction (both off by default in nanoPARE).
+
 ### Added
 
+- Release workflow publishes to PyPI (trusted publishing, environment `pypi`) after TestPyPI.
+- README: install, subcommand overview with the nanoPARE steps they replace, example, citation.
 - Package skeleton: `degrseq` command dispatcher, spec template, CI, pre-commit.
 - Release workflow: tags `v*` run CI, build, `twine check`, smoke-test the wheel and publish to
   TestPyPI via trusted publishing.
@@ -68,6 +76,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Documentation
 
 - `end-counts` spec: limitation added, a cap G over a genomic G looks templated (DL-079).
+- `end-counts` spec: a non-zero `nh_mismatch` now means split reads, since the pipeline deduplicates UMIs once per read.
 
 ### Fixed (external code review of `cb08476`, 30/10)
 - `end-counts`: an alignment past the reference end is an error, not a crash in
@@ -150,3 +159,6 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (`miR2934` validates `miR2934-3p`); no change with the name rule alone.
 - p-values are kept as the original (no +1; DL-051).
 - adj p can differ from R in the 15th significant digit (scipy vs R chi-square tail).
+
+[Unreleased]: https://github.com/IceGreb/degrseq/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/IceGreb/degrseq/releases/tag/v0.1.0

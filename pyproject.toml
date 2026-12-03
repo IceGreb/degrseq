@@ -1,6 +1,6 @@
 [project]
 name = "degrseq"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Subcommands for the rnadegradome pipeline: RNA 5' end mapping, cap classification and sRNA cleavage detection"
 readme = "README.md"
 license = "MIT"
@@ -9,7 +9,7 @@ authors = [{ name = "Nikolaos Vergoulidis" }]
 requires-python = ">=3.12"
 keywords = ["bioinformatics", "degradome", "nanopare", "rna-5-prime-ends", "small-rna", "cleavage"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
@@ -25,6 +25,7 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://github.com/IceGreb/degrseq/tree/main/specs"
 Repository = "https://github.com/IceGreb/degrseq"
 Issues = "https://github.com/IceGreb/degrseq/issues"
 Changelog = "https://github.com/IceGreb/degrseq/blob/main/CHANGELOG.md"
@@ -40,7 +41,7 @@ build-backend = "hatchling.build"
 packages = ["src/degrseq"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/tests", "/specs", "/.github"]
+exclude = ["/tests", "/specs", "/.github", "/CODE_REVIEW_REPORT.md"]
 
 [dependency-groups]
 dev = ["pre-commit>=4.0", "pytest>=8.0"]
